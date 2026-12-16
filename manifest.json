@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_media",
   "name": "屏幕截屏、录屏与多媒体 (Media & Capture)",
-  "version": "0.53.0",
+  "version": "0.56.0",
   "group": "Media",
   "group_icon": "🎬",
   "description": "工业级桌面跨平台多媒体处理套件。覆盖通用截图、长图拼接、USB相机与RTSP抓拍、GIF/MP4录屏、双声道混音内录、Whisper AI ASR/TTS语音交互及打码脱敏",
@@ -21,28 +21,42 @@
         "截图",
         "截屏",
         "窗口截图",
-        "区域截图"
+        "区域截图",
+        "screen",
+        "window",
+        "region",
+        "抓屏",
+        "屏幕截图"
       ],
       "fields": [
         {
           "name": "capture_type",
           "display_name": "截图模式",
-          "intrinsic_type": "String",
+          "intrinsic_type": "Enum",
+          "enum_type": "CaptureType",
           "required": true,
           "group": "截图模式",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "Screen",
-          "presets": ["Screen", "Window", "ActiveWindow", "Region"],
+          "presets": [
+            "Screen",
+            "Window",
+            "ActiveWindow",
+            "Region"
+          ],
           "description": "截图类型模式"
         },
         {
           "name": "window",
           "display_name": "目标窗口",
-          "intrinsic_type": "wnd",
+          "intrinsic_type": "Wnd",
           "group": "目标指定",
           "visible_if": {
             "field": "capture_type",
-            "one_of": ["Window", "ActiveWindow"]
+            "one_of": [
+              "Window",
+              "ActiveWindow"
+            ]
           },
           "default_type": "string",
           "default_value": "",
@@ -56,45 +70,60 @@
           "group": "目标指定",
           "visible_if": {
             "field": "capture_type",
-            "one_of": ["Screen"]
+            "one_of": [
+              "Screen"
+            ]
           },
           "default_type": "string",
           "default_value": "primary",
-          "presets": ["primary", "0", "1"],
+          "presets": [
+            "primary",
+            "0",
+            "1"
+          ],
           "description": "显示器编号或 primary"
         },
         {
           "name": "top_left",
           "display_name": "左上角偏移 (X, Y)",
-          "intrinsic_type": "point",
+          "intrinsic_type": "Point",
           "group": "区域裁剪",
           "visible_if": {
             "field": "capture_type",
-            "one_of": ["Region"]
+            "one_of": [
+              "Region"
+            ]
           },
           "default_type": "string",
           "default_value": "0, 0",
-          "presets": ["0, 0"],
+          "presets": [
+            "0, 0"
+          ],
           "description": "裁剪起始坐标"
         },
         {
           "name": "size",
           "display_name": "截取尺寸 (W, H)",
-          "intrinsic_type": "size",
+          "intrinsic_type": "Size",
           "group": "区域裁剪",
           "visible_if": {
             "field": "capture_type",
-            "one_of": ["Region"]
+            "one_of": [
+              "Region"
+            ]
           },
           "default_type": "string",
           "default_value": "",
-          "presets": ["", "1920, 1080"],
+          "presets": [
+            "",
+            "1920, 1080"
+          ],
           "description": "截取分辨率尺寸"
         },
         {
           "name": "output_path",
           "display_name": "保存文件路径",
-          "intrinsic_type": "filepicker",
+          "intrinsic_type": "FilePicker",
           "group": "输出规则",
           "default_type": "string",
           "default_value": "",
@@ -104,24 +133,45 @@
         {
           "name": "to_clipboard",
           "display_name": "写入剪贴板",
-          "intrinsic_type": "bool",
+          "intrinsic_type": "Boolean",
           "group": "输出规则",
           "default_type": "number",
           "default_value": "0",
-          "presets": ["0", "1"],
+          "presets": [
+            "0",
+            "1"
+          ],
           "description": "是否拷贝到系统剪贴板"
         },
         {
           "name": "ocr_optimize",
           "display_name": "OCR白底优化",
-          "intrinsic_type": "bool",
+          "intrinsic_type": "Boolean",
           "group": "高级视觉",
           "is_advanced": true,
           "default_type": "number",
           "default_value": "0",
-          "presets": ["0", "1"],
+          "presets": [
+            "0",
+            "1"
+          ],
           "description": "透明通道铺平为纯白底色"
         }
+      ],
+      "aliases": [
+        "屏幕截图",
+        "窗口抓屏",
+        "螢幕截圖",
+        "screen capture",
+        "take screenshot",
+        "capture window",
+        "region snapshot",
+        "画面キャプチャ",
+        "スクリーンショット",
+        "화면 캡처",
+        "스크린샷",
+        "Bildschirmaufnahme",
+        "Capture d'écran"
       ]
     },
     {
@@ -137,13 +187,18 @@
         "scroll",
         "长截图",
         "滚动截图",
-        "网页长截图"
+        "网页长截图",
+        "long_screenshot",
+        "stitch",
+        "网页长图",
+        "聊天记录长图",
+        "滚动抓屏"
       ],
       "fields": [
         {
           "name": "target_window",
           "display_name": "目标窗口",
-          "intrinsic_type": "wnd",
+          "intrinsic_type": "Wnd",
           "group": "目标与方向",
           "default_type": "string",
           "default_value": "",
@@ -153,57 +208,77 @@
         {
           "name": "scroll_direction",
           "display_name": "滚动方向",
-          "intrinsic_type": "String",
+          "intrinsic_type": "Enum",
+          "enum_type": "ScrollDirection",
           "group": "目标与方向",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "down",
-          "presets": ["down", "up"],
+          "presets": [
+            "down",
+            "up"
+          ],
           "description": "滚轮步进方向"
         },
         {
           "name": "scroll_clicks",
           "display_name": "单次滚轮步长",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
           "group": "滚动步长",
           "default_type": "number",
           "default_value": "5",
-          "presets": ["3", "5", "8"],
+          "presets": [
+            "3",
+            "5",
+            "8"
+          ],
           "description": "滚轮刻度"
         },
         {
           "name": "max_pages",
           "display_name": "最大滚动页数",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
           "group": "滚动步长",
           "default_type": "number",
           "default_value": "5",
-          "presets": ["3", "5", "10"],
+          "presets": [
+            "3",
+            "5",
+            "10"
+          ],
           "description": "允许拼接的最大页数"
         },
         {
           "name": "delay_ms",
           "display_name": "滚动间歇(ms)",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
           "group": "缝合控制",
           "default_type": "number",
           "default_value": "400",
-          "presets": ["300", "400", "600"],
+          "presets": [
+            "300",
+            "400",
+            "600"
+          ],
           "description": "页面沉降延时"
         },
         {
           "name": "overlap_pct",
           "display_name": "重叠比例(%)",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
           "group": "缝合控制",
           "default_type": "number",
           "default_value": "20",
-          "presets": ["10", "20", "30"],
+          "presets": [
+            "10",
+            "20",
+            "30"
+          ],
           "description": "重叠融合估算比例"
         },
         {
           "name": "output_path",
           "display_name": "保存文件路径",
-          "intrinsic_type": "filepicker",
+          "intrinsic_type": "FilePicker",
           "group": "输出规则",
           "default_type": "string",
           "default_value": "",
@@ -213,24 +288,45 @@
         {
           "name": "to_clipboard",
           "display_name": "写入剪贴板",
-          "intrinsic_type": "bool",
+          "intrinsic_type": "Boolean",
           "group": "输出规则",
           "default_type": "number",
           "default_value": "0",
-          "presets": ["0", "1"],
+          "presets": [
+            "0",
+            "1"
+          ],
           "description": "写入剪贴板"
         },
         {
           "name": "ocr_optimize",
           "display_name": "OCR白底优化",
-          "intrinsic_type": "bool",
+          "intrinsic_type": "Boolean",
           "group": "高级视觉",
           "is_advanced": true,
           "default_type": "number",
           "default_value": "0",
-          "presets": ["0", "1"],
+          "presets": [
+            "0",
+            "1"
+          ],
           "description": "白底平铺优化"
         }
+      ],
+      "aliases": [
+        "滚动长截图",
+        "网页长截图",
+        "滾動長截圖",
+        "scroll capture",
+        "long screenshot",
+        "scrolling capture",
+        "stitch screenshot",
+        "スクロールキャプチャ",
+        "縦长スクリーンショット",
+        "스크롤 캡처",
+        "길게 캡처",
+        "Scroll-Aufnahme",
+        "Capture d'écran défilante"
       ]
     },
     {
@@ -246,18 +342,31 @@
         "rtsp",
         "摄像头",
         "工业相机",
-        "抓拍"
+        "抓拍",
+        "usb",
+        "video_capture",
+        "RTSP",
+        "相机",
+        "视频流",
+        "相机抽帧",
+        "关闭相机"
       ],
       "fields": [
         {
           "name": "action",
           "display_name": "动作模式",
           "intrinsic_type": "Enum",
+          "enum_type": "CameraCaptureAction",
           "required": true,
           "group": "模式与设备",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "auto_capture",
-          "presets": ["auto_capture", "open", "get_frame", "close"],
+          "presets": [
+            "auto_capture",
+            "open",
+            "get_frame",
+            "close"
+          ],
           "description": "自动抓拍/常驻打开/抽帧/关闭"
         },
         {
@@ -268,23 +377,30 @@
           "group": "模式与设备",
           "default_type": "string",
           "default_value": "0",
-          "presets": ["0", "1", "rtsp://192.168.1.100:554/live"],
+          "presets": [
+            "0",
+            "1",
+            "rtsp://192.168.1.100:554/live"
+          ],
           "description": "本地硬件索引或网络流"
         },
         {
           "name": "size",
           "display_name": "分辨率 (W, H)",
-          "intrinsic_type": "size",
+          "intrinsic_type": "Size",
           "group": "抓拍配置",
           "default_type": "string",
           "default_value": "",
-          "presets": ["", "1920, 1080"],
+          "presets": [
+            "",
+            "1920, 1080"
+          ],
           "description": "期望分辨率"
         },
         {
           "name": "output_path",
           "display_name": "保存文件路径",
-          "intrinsic_type": "filepicker",
+          "intrinsic_type": "FilePicker",
           "group": "输出规则",
           "default_type": "string",
           "default_value": "",
@@ -294,11 +410,14 @@
         {
           "name": "to_clipboard",
           "display_name": "写入剪贴板",
-          "intrinsic_type": "bool",
+          "intrinsic_type": "Boolean",
           "group": "输出规则",
           "default_type": "number",
           "default_value": "0",
-          "presets": ["0", "1"],
+          "presets": [
+            "0",
+            "1"
+          ],
           "description": "拷贝到剪贴板"
         },
         {
@@ -308,9 +427,26 @@
           "group": "句柄控制",
           "default_type": "string",
           "default_value": "camera",
-          "presets": ["camera"],
+          "presets": [
+            "camera"
+          ],
           "description": "相机对象句柄名"
         }
+      ],
+      "aliases": [
+        "相机抓拍",
+        "摄像头抽帧",
+        "相機抓拍",
+        "camera capture",
+        "capture webcam frame",
+        "open camera",
+        "close camera",
+        "カメラキャプチャ",
+        "ウェブカメラ画像取得",
+        "카메라 캡처",
+        "웹캠 스냅샷",
+        "Kamera-Erfassung",
+        "Capture de caméra"
       ]
     },
     {
@@ -325,39 +461,57 @@
         "gif",
         "录屏",
         "GIF录制",
-        "动作录制"
+        "动作录制",
+        "media",
+        "screen",
+        "record",
+        "recorder",
+        "屏幕录制",
+        "窗口录制",
+        "动图录制"
       ],
       "fields": [
         {
           "name": "action",
           "display_name": "录制动作",
           "intrinsic_type": "Enum",
+          "enum_type": "ScreenRecordAction",
           "required": true,
           "group": "录制模式",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "record_duration",
-          "presets": ["record_duration", "start", "stop"],
+          "presets": [
+            "record_duration",
+            "start",
+            "stop"
+          ],
           "description": "定时/后台开启/停止"
         },
         {
           "name": "output_path",
           "display_name": "输出路径 (.gif)",
-          "intrinsic_type": "filepicker",
+          "intrinsic_type": "FilePicker",
           "required": true,
           "group": "输出设置",
           "default_type": "string",
           "default_value": "record.gif",
-          "presets": ["record.gif"],
+          "presets": [
+            "record.gif"
+          ],
           "description": "导出 GIF 路径"
         },
         {
           "name": "fps",
           "display_name": "采样帧率",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
           "group": "输出设置",
           "default_type": "number",
           "default_value": "10",
-          "presets": ["5", "10", "15"],
+          "presets": [
+            "5",
+            "10",
+            "15"
+          ],
           "description": "GIF 采样帧率"
         },
         {
@@ -367,17 +521,23 @@
           "group": "输出设置",
           "visible_if": {
             "field": "action",
-            "one_of": ["record_duration"]
+            "one_of": [
+              "record_duration"
+            ]
           },
           "default_type": "number",
           "default_value": "5",
-          "presets": ["3", "5", "10"],
+          "presets": [
+            "3",
+            "5",
+            "10"
+          ],
           "description": "录制秒数"
         },
         {
           "name": "target_window",
           "display_name": "目标窗口",
-          "intrinsic_type": "wnd",
+          "intrinsic_type": "Wnd",
           "group": "抓取目标",
           "default_type": "string",
           "default_value": "",
@@ -387,14 +547,33 @@
         {
           "name": "scale",
           "display_name": "缩放倍率",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Real",
           "group": "高级压缩",
           "is_advanced": true,
           "default_type": "real",
           "default_value": "0.5",
-          "presets": ["0.5", "0.75", "1.0"],
+          "presets": [
+            "0.5",
+            "0.75",
+            "1.0"
+          ],
           "description": "降采样缩放缩减体积"
         }
+      ],
+      "aliases": [
+        "屏幕录屏",
+        "录制GIF",
+        "螢幕錄屏",
+        "screen recorder",
+        "record screen",
+        "capture gif",
+        "record window",
+        "画面録画",
+        "GIF録画",
+        "화면 녹화",
+        "GIF 녹화",
+        "Bildschirm aufzeichnen",
+        "Enregistrer l'écran"
       ]
     },
     {
@@ -411,39 +590,62 @@
         "视频录制",
         "审计录像",
         "崩溃回溯",
-        "混音录屏"
+        "混音录屏",
+        "media",
+        "video",
+        "record",
+        "screen_recorder",
+        "openh264",
+        "音视频录制",
+        "画面录制",
+        "回溯录屏",
+        "游戏录屏"
       ],
       "fields": [
         {
           "name": "action",
           "display_name": "录制动作",
           "intrinsic_type": "Enum",
+          "enum_type": "VideoRecordAction",
           "required": true,
           "group": "录屏模式",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "record_duration",
-          "presets": ["record_duration", "start", "stop", "start_rolling", "dump_rolling"],
+          "presets": [
+            "record_duration",
+            "start",
+            "stop",
+            "start_rolling",
+            "dump_rolling"
+          ],
           "description": "定时/开启/停止/常驻内存环形屏录/崩溃瞬间写盘导出"
         },
         {
           "name": "output_path",
           "display_name": "输出路径 (.mp4)",
-          "intrinsic_type": "filepicker",
+          "intrinsic_type": "FilePicker",
           "required": true,
           "group": "输出设置",
           "default_type": "string",
           "default_value": "recording.mp4",
-          "presets": ["recording.mp4"],
+          "presets": [
+            "recording.mp4"
+          ],
           "description": "导出 MP4 文件路径"
         },
         {
           "name": "fps",
           "display_name": "录制帧率",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
           "group": "视频编码",
           "default_type": "number",
           "default_value": "30",
-          "presets": ["15", "24", "30", "60"],
+          "presets": [
+            "15",
+            "24",
+            "30",
+            "60"
+          ],
           "description": "视频帧率"
         },
         {
@@ -453,17 +655,24 @@
           "group": "视频编码",
           "visible_if": {
             "field": "action",
-            "one_of": ["record_duration"]
+            "one_of": [
+              "record_duration"
+            ]
           },
           "default_type": "number",
           "default_value": "10",
-          "presets": ["5", "10", "30", "60"],
+          "presets": [
+            "5",
+            "10",
+            "30",
+            "60"
+          ],
           "description": "定时秒数"
         },
         {
           "name": "target_window",
           "display_name": "目标窗口",
-          "intrinsic_type": "wnd",
+          "intrinsic_type": "Wnd",
           "group": "捕获目标",
           "default_type": "string",
           "default_value": "",
@@ -473,13 +682,34 @@
         {
           "name": "audio_source",
           "display_name": "音频源模式",
-          "intrinsic_type": "String",
+          "intrinsic_type": "Enum",
+          "enum_type": "AudioRecordSource",
           "group": "音频混音",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "system_and_mic",
-          "presets": ["system_and_mic", "system_only", "mic_only", "none"],
+          "presets": [
+            "system_and_mic",
+            "system_only",
+            "mic_only",
+            "none"
+          ],
           "description": "系统+麦克风混音/仅系统/仅麦克风"
         }
+      ],
+      "aliases": [
+        "视频录制",
+        "音视频录制",
+        "視訊錄製",
+        "video record",
+        "record video mp4",
+        "rolling buffer recorder",
+        "gameplay record",
+        "動画録画",
+        "ビデオキャプチャ",
+        "비디오 녹화",
+        "화면 비디오 녹화",
+        "Video aufnehmen",
+        "Enregistrement vidéo"
       ]
     },
     {
@@ -496,62 +726,88 @@
         "beep",
         "播放音频",
         "停止播放",
-        "蜂鸣音"
+        "蜂鸣音",
+        "media",
+        "sound",
+        "mp3",
+        "wav",
+        "提示音",
+        "静音"
       ],
       "fields": [
         {
           "name": "action",
           "display_name": "动作模式",
           "intrinsic_type": "Enum",
+          "enum_type": "AudioPlayerAction",
           "required": true,
           "group": "播控动作",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "play",
-          "presets": ["play", "stop", "beep"],
+          "presets": [
+            "play",
+            "stop",
+            "beep"
+          ],
           "description": "播放/停止/蜂鸣"
         },
         {
           "name": "file_path",
           "display_name": "音频文件路径",
-          "intrinsic_type": "filepicker",
+          "intrinsic_type": "FilePicker",
           "group": "文件与通道",
           "visible_if": {
             "field": "action",
-            "one_of": ["play"]
+            "one_of": [
+              "play"
+            ]
           },
           "default_type": "string",
           "default_value": "",
-          "presets": ["C:/audio/notification.wav", "C:/music/bgm.mp3"],
+          "presets": [
+            "C:/audio/notification.wav",
+            "C:/music/bgm.mp3"
+          ],
           "description": "本地音频文件路径"
         },
         {
           "name": "volume",
           "display_name": "音量 (0 - 100)",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
           "group": "播放选项",
           "default_type": "number",
           "default_value": "80",
-          "presets": ["50", "80", "100"],
+          "presets": [
+            "50",
+            "80",
+            "100"
+          ],
           "description": "音量大小"
         },
         {
           "name": "repeat",
           "display_name": "循环播放",
-          "intrinsic_type": "bool",
+          "intrinsic_type": "Boolean",
           "group": "播放选项",
           "default_type": "number",
           "default_value": "0",
-          "presets": ["0", "1"],
+          "presets": [
+            "0",
+            "1"
+          ],
           "description": "是否循环"
         },
         {
           "name": "wait",
           "display_name": "等待完成",
-          "intrinsic_type": "bool",
+          "intrinsic_type": "Boolean",
           "group": "播放选项",
           "default_type": "number",
           "default_value": "0",
-          "presets": ["0", "1"],
+          "presets": [
+            "0",
+            "1"
+          ],
           "description": "阻塞等待播放结束"
         },
         {
@@ -561,39 +817,58 @@
           "group": "文件与通道",
           "visible_if": {
             "field": "action",
-            "one_of": ["stop"]
+            "one_of": [
+              "stop"
+            ]
           },
           "default_type": "string",
           "default_value": "",
-          "presets": ["", "bgm"],
+          "presets": [
+            "",
+            "bgm"
+          ],
           "description": "停止模式的音频别名"
         },
         {
           "name": "beep_type",
           "display_name": "蜂鸣类型",
-          "intrinsic_type": "String",
+          "intrinsic_type": "Enum",
+          "enum_type": "BeepType",
           "group": "蜂鸣音设置",
           "visible_if": {
             "field": "action",
-            "one_of": ["beep"]
+            "one_of": [
+              "beep"
+            ]
           },
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "tone",
-          "presets": ["tone", "info", "warning", "error", "ok"],
+          "presets": [
+            "tone",
+            "info",
+            "warning",
+            "error",
+            "ok"
+          ],
           "description": "蜂鸣音类型"
         },
         {
           "name": "frequency",
           "display_name": "频率 (Hz)",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
           "group": "蜂鸣音设置",
           "visible_if": {
             "field": "action",
-            "one_of": ["beep"]
+            "one_of": [
+              "beep"
+            ]
           },
           "default_type": "number",
           "default_value": "750",
-          "presets": ["750", "1000"],
+          "presets": [
+            "750",
+            "1000"
+          ],
           "description": "音调频率"
         },
         {
@@ -603,13 +878,34 @@
           "group": "蜂鸣音设置",
           "visible_if": {
             "field": "action",
-            "one_of": ["beep"]
+            "one_of": [
+              "beep"
+            ]
           },
           "default_type": "number",
           "default_value": "300",
-          "presets": ["200", "300", "500"],
+          "presets": [
+            "200",
+            "300",
+            "500"
+          ],
           "description": "持续时长"
         }
+      ],
+      "aliases": [
+        "音频播控",
+        "播放/停止音频",
+        "系统蜂鸣",
+        "音訊播控",
+        "audio player",
+        "play or stop audio",
+        "system beep",
+        "音声再生・停止",
+        "ビープ音",
+        "오디오 재생/정지",
+        "비프음",
+        "Audio abspielen/stoppen",
+        "Lecture/Arrêt audio"
       ]
     },
     {
@@ -624,29 +920,45 @@
         "microphone",
         "录音",
         "麦克风",
-        "语音采集"
+        "语音采集",
+        "media",
+        "audio",
+        "record",
+        "mic",
+        "wav",
+        "麦克风录音",
+        "语音录制",
+        "开始录音",
+        "停止录音"
       ],
       "fields": [
         {
           "name": "action",
           "display_name": "录音动作",
           "intrinsic_type": "Enum",
+          "enum_type": "AudioRecordAction",
           "required": true,
           "group": "录音动作",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "record_duration",
-          "presets": ["record_duration", "start", "stop"],
+          "presets": [
+            "record_duration",
+            "start",
+            "stop"
+          ],
           "description": "定时/启动/停止"
         },
         {
           "name": "output_path",
           "display_name": "输出文件 (.wav)",
-          "intrinsic_type": "filepicker",
+          "intrinsic_type": "FilePicker",
           "required": true,
           "group": "输出设置",
           "default_type": "string",
           "default_value": "recording.wav",
-          "presets": ["recording.wav"],
+          "presets": [
+            "recording.wav"
+          ],
           "description": "WAV 导出路径"
         },
         {
@@ -656,23 +968,47 @@
           "group": "采样配置",
           "visible_if": {
             "field": "action",
-            "one_of": ["record_duration"]
+            "one_of": [
+              "record_duration"
+            ]
           },
           "default_type": "number",
           "default_value": "5",
-          "presets": ["3", "5", "10"],
+          "presets": [
+            "3",
+            "5",
+            "10"
+          ],
           "description": "录音秒数"
         },
         {
           "name": "sample_rate",
           "display_name": "采样率 (Hz)",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
           "group": "采样配置",
           "default_type": "number",
           "default_value": "16000",
-          "presets": ["16000", "44100", "48000"],
+          "presets": [
+            "16000",
+            "44100",
+            "48000"
+          ],
           "description": "16000(ASR)或44100"
         }
+      ],
+      "aliases": [
+        "麦克风录音",
+        "语音录制",
+        "麥克風錄音",
+        "microphone record",
+        "audio recorder",
+        "capture mic",
+        "マイク録音",
+        "音声録音",
+        "마이크 녹음",
+        "음성 녹음",
+        "Mikrofon aufnehmen",
+        "Enregistrement microphone"
       ]
     },
     {
@@ -688,39 +1024,55 @@
         "loopback",
         "系统内录",
         "声卡内录",
-        "录制电脑声音"
+        "录制电脑声音",
+        "media",
+        "audio",
+        "system",
+        "会议内录",
+        "扬声器录音"
       ],
       "fields": [
         {
           "name": "action",
           "display_name": "内录动作",
           "intrinsic_type": "Enum",
+          "enum_type": "SystemAudioRecordAction",
           "required": true,
           "group": "内录动作",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "record_duration",
-          "presets": ["record_duration", "start", "stop"],
+          "presets": [
+            "record_duration",
+            "start",
+            "stop"
+          ],
           "description": "定时/启动/停止"
         },
         {
           "name": "output_path",
           "display_name": "输出文件 (.wav)",
-          "intrinsic_type": "filepicker",
+          "intrinsic_type": "FilePicker",
           "required": true,
           "group": "输出设置",
           "default_type": "string",
           "default_value": "system_audio.wav",
-          "presets": ["system_audio.wav"],
+          "presets": [
+            "system_audio.wav"
+          ],
           "description": "WAV 导出路径"
         },
         {
           "name": "sample_rate",
           "display_name": "采样率 (Hz)",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
           "group": "采样配置",
           "default_type": "number",
           "default_value": "16000",
-          "presets": ["16000", "44100", "48000"],
+          "presets": [
+            "16000",
+            "44100",
+            "48000"
+          ],
           "description": "音频采样率"
         },
         {
@@ -730,13 +1082,33 @@
           "group": "采样配置",
           "visible_if": {
             "field": "action",
-            "one_of": ["record_duration"]
+            "one_of": [
+              "record_duration"
+            ]
           },
           "default_type": "number",
           "default_value": "5",
-          "presets": ["3", "5", "10"],
+          "presets": [
+            "3",
+            "5",
+            "10"
+          ],
           "description": "录音秒数"
         }
+      ],
+      "aliases": [
+        "电脑系统内录",
+        "录制电脑声音",
+        "電腦系統內錄",
+        "system audio capture",
+        "wasapi loopback",
+        "capture speaker audio",
+        "システム音声録音",
+        "スピーカー音声キャプチャ",
+        "시스템 오디오 녹음",
+        "컴퓨터 소리 녹음",
+        "Systemaudio aufnehmen",
+        "Capture audio système"
       ]
     },
     {
@@ -752,7 +1124,13 @@
         "text_to_speech",
         "语音合成",
         "朗读文本",
-        "语音播报"
+        "语音播报",
+        "media",
+        "voice",
+        "朗读",
+        "文本转语音",
+        "语音朗读",
+        "语音通知"
       ],
       "fields": [
         {
@@ -763,39 +1141,74 @@
           "group": "朗读内容",
           "default_type": "string",
           "default_value": "",
-          "presets": ["操作已完成", "警告，发生异常"],
+          "presets": [
+            "操作已完成",
+            "警告，发生异常"
+          ],
           "description": "待朗读的内容"
         },
         {
           "name": "rate",
           "display_name": "语速 (-10 - 10)",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
           "group": "朗读控制",
           "default_type": "number",
           "default_value": "0",
-          "presets": ["-2", "0", "2"],
+          "presets": [
+            "-2",
+            "0",
+            "2"
+          ],
           "description": "语速快慢调节"
         },
         {
           "name": "volume",
           "display_name": "音量 (0 - 100)",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
           "group": "朗读控制",
           "default_type": "number",
           "default_value": "100",
-          "presets": ["50", "80", "100"],
+          "presets": [
+            "50",
+            "80",
+            "100"
+          ],
           "description": "朗读音量"
         },
         {
           "name": "wait",
           "display_name": "等待完成",
-          "intrinsic_type": "bool",
+          "intrinsic_type": "Boolean",
           "group": "朗读控制",
           "default_type": "number",
           "default_value": "0",
-          "presets": ["0", "1"],
+          "presets": [
+            "0",
+            "1"
+          ],
           "description": "阻塞等待朗读结束"
         }
+      ],
+      "aliases": [
+        "文字转语音",
+        "语音合成",
+        "语音播报",
+        "文字轉語音",
+        "語音合成",
+        "text to speech",
+        "tts",
+        "speech synthesis",
+        "voice broadcast",
+        "テキスト読み上げ",
+        "音声合成",
+        "テキスト音声変換",
+        "텍스트 음성 변환",
+        "음성 합성",
+        "TTS 재생",
+        "Text in Sprache",
+        "Sprachsynthese",
+        "synthèse vocale",
+        "texte en parole"
       ]
     },
     {
@@ -811,30 +1224,59 @@
         "speech_to_text",
         "语音识别",
         "语音转文字",
-        "听写"
+        "听写",
+        "media",
+        "audio",
+        "speech",
+        "音频转文字",
+        "Candle",
+        "Whisper"
       ],
       "fields": [
         {
           "name": "audio_file",
           "display_name": "音频文件路径",
-          "intrinsic_type": "filepicker",
+          "intrinsic_type": "FilePicker",
           "required": true,
           "group": "语音文件",
           "default_type": "string",
           "default_value": "",
-          "presets": ["system_audio.wav", "C:/temp/record.wav"],
+          "presets": [
+            "system_audio.wav",
+            "C:/temp/record.wav"
+          ],
           "description": "录音或音频文件路径"
         },
         {
           "name": "language",
           "display_name": "识别语言",
-          "intrinsic_type": "String",
+          "intrinsic_type": "Enum",
+          "enum_type": "AsrLanguage",
           "group": "识别语言",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "zh",
-          "presets": ["zh", "en", "auto"],
+          "presets": [
+            "zh",
+            "en",
+            "auto"
+          ],
           "description": "语言代码 zh/en/auto"
         }
+      ],
+      "aliases": [
+        "语音识别",
+        "语音转文字",
+        "語音轉文字",
+        "speech to text",
+        "audio recognition",
+        "asr",
+        "stt",
+        "音声認識",
+        "音声テキスト化",
+        "음성 인식",
+        "음성을 텍스트로",
+        "Spracherkennung",
+        "Reconnaissance vocale"
       ]
     },
     {
@@ -849,41 +1291,73 @@
         "demux",
         "音频提取",
         "音视频分离",
-        "提取背景音乐"
+        "提取背景音乐",
+        "media",
+        "audio",
+        "extract",
+        "提取配音",
+        "剥离音频"
       ],
       "fields": [
         {
           "name": "input_video",
           "display_name": "源视频文件",
-          "intrinsic_type": "filepicker",
+          "intrinsic_type": "FilePicker",
           "required": true,
           "group": "分离目标",
           "default_type": "string",
           "default_value": "",
-          "presets": ["recording.mp4", "C:/temp/video.mp4"],
+          "presets": [
+            "recording.mp4",
+            "C:/temp/video.mp4"
+          ],
           "description": "输入视频文件路径"
         },
         {
           "name": "output_audio",
           "display_name": "导出音频路径",
-          "intrinsic_type": "filepicker",
+          "intrinsic_type": "FilePicker",
           "required": true,
           "group": "分离目标",
           "default_type": "string",
           "default_value": "extracted_audio.mp3",
-          "presets": ["extracted_audio.mp3", "extracted_audio.wav"],
+          "presets": [
+            "extracted_audio.mp3",
+            "extracted_audio.wav"
+          ],
           "description": "提取输出文件路径"
         },
         {
           "name": "audio_format",
           "display_name": "导出格式",
-          "intrinsic_type": "String",
+          "intrinsic_type": "Enum",
+          "enum_type": "AudioExtractFormat",
           "group": "格式与控制",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "auto",
-          "presets": ["auto", "mp3", "wav", "m4a"],
+          "presets": [
+            "auto",
+            "mp3",
+            "wav",
+            "m4a"
+          ],
           "description": "导出音频格式"
         }
+      ],
+      "aliases": [
+        "提取音频",
+        "音视频分离",
+        "音視訊分離",
+        "audio extract",
+        "extract audio track",
+        "demux audio",
+        "audio separation",
+        "音声抽出",
+        "動画から音声抽出",
+        "오디오 추출",
+        "비디오에서 오디오 추출",
+        "Audio extrahieren",
+        "Extraire l'audio"
       ]
     },
     {
@@ -903,40 +1377,55 @@
         "打水印",
         "马赛克",
         "高斯模糊",
-        "脱敏"
+        "脱敏",
+        "media",
+        "privacy",
+        "隐私打码",
+        "图片水印",
+        "文字盲水印"
       ],
       "fields": [
         {
           "name": "style",
           "display_name": "处理样式",
-          "intrinsic_type": "String",
+          "intrinsic_type": "Enum",
+          "enum_type": "MediaWatermarkStyle",
           "required": true,
           "group": "样式与文件",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "watermark",
-          "presets": ["watermark", "mosaic", "blur"],
+          "presets": [
+            "watermark",
+            "mosaic",
+            "blur"
+          ],
           "description": "文字水印/马赛克/高斯模糊"
         },
         {
           "name": "input_path",
           "display_name": "源文件路径",
-          "intrinsic_type": "filepicker",
+          "intrinsic_type": "FilePicker",
           "required": true,
           "group": "样式与文件",
           "default_type": "string",
           "default_value": "",
-          "presets": ["screenshot.png", "C:/temp/image.png"],
+          "presets": [
+            "screenshot.png",
+            "C:/temp/image.png"
+          ],
           "description": "源图片或视频路径"
         },
         {
           "name": "output_path",
           "display_name": "保存文件路径",
-          "intrinsic_type": "filepicker",
+          "intrinsic_type": "FilePicker",
           "required": true,
           "group": "样式与文件",
           "default_type": "string",
           "default_value": "watermarked.png",
-          "presets": ["watermarked.png"],
+          "presets": [
+            "watermarked.png"
+          ],
           "description": "导出保存路径"
         },
         {
@@ -946,25 +1435,37 @@
           "group": "水印属性",
           "visible_if": {
             "field": "style",
-            "one_of": ["watermark"]
+            "one_of": [
+              "watermark"
+            ]
           },
           "default_type": "string",
           "default_value": "CONFIDENTIAL",
-          "presets": ["CONFIDENTIAL", "小友+ 内部审计"],
+          "presets": [
+            "CONFIDENTIAL",
+            "小友+ 内部审计"
+          ],
           "description": "叠加水印文本 (watermark模式)"
         },
         {
           "name": "position",
           "display_name": "水印位置",
-          "intrinsic_type": "String",
+          "intrinsic_type": "Enum",
+          "enum_type": "WatermarkPosition",
           "group": "水印属性",
           "visible_if": {
             "field": "style",
-            "one_of": ["watermark"]
+            "one_of": [
+              "watermark"
+            ]
           },
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "bottom_right",
-          "presets": ["bottom_right", "center", "tile"],
+          "presets": [
+            "bottom_right",
+            "center",
+            "tile"
+          ],
           "description": "水印对齐位置或平铺"
         },
         {
@@ -974,24 +1475,50 @@
           "group": "脱敏掩膜",
           "visible_if": {
             "field": "style",
-            "one_of": ["mosaic", "blur"]
+            "one_of": [
+              "mosaic",
+              "blur"
+            ]
           },
           "default_type": "string",
           "default_value": "",
-          "presets": ["", "100, 100, 300, 200"],
+          "presets": [
+            "",
+            "100, 100, 300, 200"
+          ],
           "description": "脱敏矩形区域 (mosaic/blur模式)"
         },
         {
           "name": "opacity",
           "display_name": "透明度",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Real",
           "group": "高级样式",
           "is_advanced": true,
           "default_type": "real",
           "default_value": "0.5",
-          "presets": ["0.3", "0.5", "0.8"],
+          "presets": [
+            "0.3",
+            "0.5",
+            "0.8"
+          ],
           "description": "不透明度 0.1 - 1.0"
         }
+      ],
+      "aliases": [
+        "图像水印打码",
+        "隐私打码",
+        "圖片水印打碼",
+        "image watermark",
+        "mosaic mask",
+        "blur privacy region",
+        "add text watermark",
+        "透かし追加",
+        "モザイク処理",
+        "ぼかし加工",
+        "워터마크 추가",
+        "모자이크 처리",
+        "Wasserzeichen hinzufügen",
+        "Ajouter filigrane"
       ]
     },
     {
@@ -1007,20 +1534,48 @@
         "metadata",
         "媒体信息",
         "视频属性",
-        "时长"
+        "时长",
+        "media",
+        "info",
+        "音频属性",
+        "图片尺寸"
       ],
       "fields": [
         {
           "name": "file_path",
           "display_name": "媒体文件路径",
-          "intrinsic_type": "filepicker",
+          "intrinsic_type": "FilePicker",
           "required": true,
           "group": "文件路径",
           "default_type": "string",
           "default_value": "",
-          "presets": ["C:/media/video.mp4", "C:/media/audio.wav"],
+          "presets": [
+            "C:/media/video.mp4",
+            "C:/media/audio.wav"
+          ],
           "description": "媒体文件路径"
         }
+      ],
+      "aliases": [
+        "媒体信息",
+        "获取音频时长",
+        "视频分辨率",
+        "媒體資訊",
+        "音訊資訊",
+        "media info",
+        "get media duration",
+        "video resolution",
+        "probe media",
+        "メディア情報取得",
+        "動画情報",
+        "音声メタデータ",
+        "미디어 정보 조회",
+        "동영상 정보",
+        "오디오 속성",
+        "Medieninformationen abrufen",
+        "Video-Metadaten",
+        "informations média",
+        "métadonnées média"
       ]
     }
   ]

@@ -1,6 +1,6 @@
 # 🎬 官方多媒体录屏截屏与音频套件 (Media, Screen Capture & Audio Suite)
 
-[![Plugin Version](https://img.shields.io/badge/version-0.53.0-blue.svg)](manifest.json)
+[![Plugin Version](https://img.shields.io/badge/version-0.56.0-blue.svg)](manifest.json)
 [![Group](https://img.shields.io/badge/group-Media-red.svg)](#)
 [![Platform](https://img.shields.io/badge/platform-All-green.svg)](#)
 [![Admin](https://img.shields.io/badge/admin-not__required-brightgreen.svg)](#)
