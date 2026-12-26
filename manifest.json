@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_media",
   "name": "屏幕截屏、录屏与多媒体 (Media & Capture)",
-  "version": "0.56.0",
+  "version": "0.57.0",
   "group": "Media",
   "group_icon": "🎬",
   "description": "工业级桌面跨平台多媒体处理套件。覆盖通用截图、长图拼接、USB相机与RTSP抓拍、GIF/MP4录屏、双声道混音内录、Whisper AI ASR/TTS语音交互及打码脱敏",
@@ -156,6 +156,34 @@
             "1"
           ],
           "description": "透明通道铺平为纯白底色"
+        },
+        {
+          "name": "realtime_stream",
+          "display_name": "高频实时流取帧",
+          "intrinsic_type": "Boolean",
+          "group": "高级视觉",
+          "is_advanced": true,
+          "default_type": "number",
+          "default_value": "1",
+          "presets": [
+            "1",
+            "0"
+          ],
+          "description": "启用跨平台持久化帧捕获会话，支持游戏与实时视觉 60+ FPS 高频取帧"
+        },
+        {
+          "name": "include_cursor",
+          "display_name": "包含鼠标光标",
+          "intrinsic_type": "Boolean",
+          "group": "高级视觉",
+          "is_advanced": true,
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "1"
+          ],
+          "description": "是否在截取的画面中合成系统鼠标光标"
         }
       ],
       "aliases": [
