@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_media",
   "name": "屏幕截屏、录屏与多媒体 (Media & Capture)",
-  "version": "0.57.0",
+  "version": "0.57.1",
   "group": "Media",
   "group_icon": "🎬",
   "description": "工业级桌面跨平台多媒体处理套件。覆盖通用截图、长图拼接、USB相机与RTSP抓拍、GIF/MP4录屏、双声道混音内录、Whisper AI ASR/TTS语音交互及打码脱敏",
